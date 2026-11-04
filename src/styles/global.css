@@ -102,10 +102,12 @@
 
 /* Header */
 .site-header { color: #fff; transition: background-color .4s var(--ease-out-soft), color .4s var(--ease-out-soft), box-shadow .4s var(--ease-out-soft), border-color .4s; border-bottom: 1px solid transparent; }
-.site-header .logo-dark { display: none; }
+/* Los dos logos ocupan la misma caja y solo cambian de opacidad: el logo nunca se mueve al hacer scroll */
+.site-header .logo-light, .site-header .logo-dark { transition: opacity .4s var(--ease-out-soft); }
+.site-header .logo-dark { opacity: 0; }
 .site-header.is-solid { background: var(--color-paper); color: var(--color-ink); border-color: var(--color-stone); box-shadow: 0 1px 12px rgb(17 20 24 / .06); }
-.site-header.is-solid .logo-dark { display: block; }
-.site-header.is-solid .logo-light { display: none; }
+.site-header.is-solid .logo-dark { opacity: 1; }
+.site-header.is-solid .logo-light { opacity: 0; }
 .site-header .hcta { background: #fff; color: var(--color-ink); }
 .site-header.is-solid .hcta { background: var(--color-ink); color: #fff; }
 .site-header.is-solid .hcta:hover { background: var(--color-accent); }
@@ -133,5 +135,5 @@ details[open] .plus { transform: rotate(45deg); }
 
 @media (prefers-reduced-motion: reduce) {
   [data-reveal] { opacity: 1; transform: none; transition: none; }
-  .zoom img, .swap img, .mega, .site-header { transition: none !important; }
+  .zoom img, .swap img, .mega, .site-header, .site-header img { transition: none !important; }
 }

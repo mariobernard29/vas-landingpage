@@ -28,3 +28,9 @@ Licencia Unsplash: uso comercial gratuito, sin atribución obligatoria (se docum
 **Recomendación:** cuando Vanguard tenga una sesión fotográfica propia en CCS/PMV (personal con uniforme, vehículos, plataforma), reemplazar primero `hero.jpg`, `svc-fbo.jpg` y `ops-handling.jpg`: es lo que más credibilidad aporta.
 
 Para volver a descargar u optimizar: `node scripts/fetch-photos.mjs [nombre ...]`.
+
+## Video
+
+| Archivo | Uso | Fuente | Página |
+|---|---|---|---|
+| `videos/hero-jet.mp4` (+ `-sm.mp4`, póster `.jpg`) | Hero (fondo en movimiento) | Mixkit, "Small private jet landing at the airport" (licencia Mixkit, uso comercial gratuito) | mixkit.co/free-stock-video/small-private-jet-landing-at-the-airport-6737 |

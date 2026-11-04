@@ -21,7 +21,11 @@ const mgmtService = d.serviceTypes[0];
   <main id="main">
     <!-- HERO -->
     <section class="on-dark relative isolate flex h-[100svh] min-h-[600px] max-h-[980px] flex-col bg-ink text-white">
-      <Img name="hero" alt={d.hero.alt} priority sizes="max(100vw, 160vh)" class="absolute inset-0 -z-10 h-full w-full object-cover object-[62%_60%]" />
+      <!-- Video de stock: Mixkit "Small private jet landing at the airport" (6737), licencia Mixkit -->
+      <video id="hero-video" class="absolute inset-0 -z-10 h-full w-full object-cover object-[50%_60%]" poster="/videos/hero-jet.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+        <source src="/videos/hero-jet-sm.mp4" type="video/mp4" media="(max-width: 767px)" />
+        <source src="/videos/hero-jet.mp4" type="video/mp4" />
+      </video>
       <div class="absolute inset-0 -z-10 bg-[#0b0d10]/40"></div>
       <div class="absolute inset-x-0 bottom-0 -z-10 h-3/4 bg-gradient-to-t from-[#0b0d10]/85 via-[#0b0d10]/35 to-transparent"></div>
 
@@ -99,22 +103,17 @@ const mgmtService = d.serviceTypes[0];
           </div>
         </article>
 
-        <div class="mt-16 grid gap-8 sm:gap-12 lg:mt-28 lg:grid-cols-12 lg:gap-10">
+        <div class="mt-16 grid gap-5 sm:grid-cols-2 lg:mt-24 lg:grid-cols-3 lg:gap-6">
           {d.services.others.map((s, i) => (
-            <a href={s.href} class:list={[
-              'group grid grid-cols-[112px_1fr] items-start gap-5 sm:block',
-              i === 0 && 'lg:col-span-5',
-              i === 1 && 'lg:col-span-3 lg:col-start-7 lg:mt-24',
-              i === 2 && 'lg:col-span-3 lg:col-start-10 lg:mt-8',
-            ]}>
-              <div class:list={['zoom aspect-square bg-ink-2', i === 0 && 'sm:aspect-[3/2]', i === 1 && 'sm:aspect-[3/2] lg:aspect-[4/5]', i === 2 && 'sm:aspect-[3/2] lg:aspect-square']}>
-                <Img name={s.img} alt={s.alt} sizes="(min-width:1024px) 45vw, (min-width:640px) 100vw, 240px" class:list={['h-full w-full object-cover', i === 1 && 'object-[70%_60%]', i === 2 && 'object-[90%_100%]']} />
+            <a href={s.href} class:list={['group flex flex-col border border-stone bg-white transition-[border-color,box-shadow] duration-300 hover:border-ink/40 hover:shadow-[0_18px_40px_-24px_rgba(17,20,24,0.35)] focus-visible:border-ink', i === 2 && 'sm:col-span-2 lg:col-span-1']}>
+              <div class:list={['zoom aspect-[4/3] bg-ink-2', i === 2 && 'sm:aspect-[8/3] lg:aspect-[4/3]']}>
+                <Img name={s.img} alt={s.alt} sizes="(min-width:1024px) 34vw, (min-width:640px) 50vw, 100vw" class:list={['h-full w-full object-cover', i === 1 && 'object-[70%_60%]', i === 2 && 'object-[90%_80%]']} />
               </div>
-              <div class="sm:mt-5">
-                <p class="text-[12px] text-steel tabular-nums">{s.n}</p>
-                <h3 class="mt-1 text-[19px] leading-snug font-normal sm:text-[21px]">{s.title}</h3>
+              <div class="flex flex-1 flex-col p-6 lg:p-7">
+                <p class="flex items-center gap-3 text-[12px] text-steel"><span class="tabular-nums">{s.n}</span><span class="h-px w-6 bg-stone"></span></p>
+                <h3 class="mt-3 text-[21px] leading-snug font-normal">{s.title}</h3>
                 <p class="mt-2 text-[15px] leading-[1.5] text-steel">{s.text}</p>
-                <span class="more mt-4 hidden sm:inline-flex">{s.link}<Icon name="arrow" className="arr" /></span>
+                <span class="more mt-auto pt-6">{s.link}<Icon name="arrow" className="arr" /></span>
               </div>
             </a>
           ))}
@@ -175,7 +174,7 @@ const mgmtService = d.serviceTypes[0];
             <p class="mt-6 max-w-[540px] text-[16px] leading-[1.6] text-white/80 lg:text-[17px]">{d.aog.text}</p>
             <div class="mt-9 flex flex-wrap gap-3">
               <a href="#contact" data-prefill-service={aogService} class="btn btn-light">{d.aog.cta}<Icon name="arrow" className="arr" /></a>
-              <a href={SITE.phoneHref} class="btn btn-line"><span class="text-white/70">{d.aog.phoneLabel}</span>{SITE.phone}</a>
+              <a href={SITE.phoneHref} class="btn btn-line"><span class="text-white/70 max-[359px]:hidden">{d.aog.phoneLabel}</span>{SITE.phone}</a>
             </div>
           </div>
         </div>
@@ -336,18 +335,18 @@ const mgmtService = d.serviceTypes[0];
     <!-- CONTACTO -->
     <section id="contact" class="bg-paper py-20 lg:py-32">
       <div class="wrap grid gap-12 lg:grid-cols-12 lg:gap-10">
-        <div class="lg:col-span-4">
+        <div class="min-w-0 lg:col-span-4">
           <p class="kicker">{d.contact.eyebrow}</p>
           <h2 class="h-section mt-4">{d.contact.title}</h2>
           <p class="lede mt-6">{d.contact.text}</p>
           <dl class="mt-10 border-t border-stone text-[15px]">
             {d.contact.info.map((r) => (
-              <div class="grid grid-cols-[10.5rem_1fr] gap-4 max-sm:grid-cols-[8.5rem_1fr] border-b border-stone py-4">
+              <div class="grid grid-cols-[10.5rem_minmax(0,1fr)] gap-4 max-sm:grid-cols-[7.5rem_minmax(0,1fr)] border-b border-stone py-4">
                 <dt class="pt-px text-[13px] text-steel">{r.l}</dt>
-                <dd>
-                  {r.k === 'email' ? <a href={`mailto:${SITE.email}`} class="ulink">{SITE.email}</a>
+                <dd class="min-w-0 break-words">
+                  {r.k === 'email' ? <a href={`mailto:${SITE.email}`} class="ulink break-all">{SITE.email}</a>
                     : r.k === 'phone' ? <a href={SITE.phoneHref} class="ulink">{SITE.phone}</a>
-                    : r.k === 'ig' ? <a href={SITE.instagram} target="_blank" rel="noopener me" class="inline-flex items-center gap-2 ulink"><Icon name="instagram" size={16} />{SITE.instagramHandle}</a>
+                    : r.k === 'ig' ? <a href={SITE.instagram} target="_blank" rel="noopener me" class="inline-flex max-w-full items-center gap-2 ulink"><Icon name="instagram" size={16} className="shrink-0" /><span class="min-w-0 break-all">{SITE.instagramHandle}</span></a>
                     : r.v}
                 </dd>
               </div>
@@ -447,6 +446,15 @@ const mgmtService = d.serviceTypes[0];
         location.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       }
     });
+
+    // Portada: el video solo se mueve si el usuario no pidió reducir animaciones, y se pausa fuera de pantalla
+    const heroVideo = $<HTMLVideoElement>('#hero-video');
+    if (heroVideo && matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      heroVideo.removeAttribute('autoplay');
+      heroVideo.pause();
+    } else if (heroVideo) {
+      new IntersectionObserver(([e]) => (e.isIntersecting ? heroVideo.play().catch(() => {}) : heroVideo.pause())).observe(heroVideo);
+    }
 
     // Un solo socio: la foto y el pie cambian según el servicio
     const swap = $('#swap');

@@ -19,9 +19,9 @@ const links = [
 
 <header id="site-header" class:list={['site-header fixed inset-x-0 top-0 z-50', solid && 'is-solid']} data-solid={solid ? 'always' : undefined}>
   <div class="wrap flex h-16 items-center gap-8 lg:h-[72px] xl:gap-10">
-    <a href={h} class="shrink-0" aria-label="Vanguard Aero Services">
-      <img src="/brand/logo-horizontal-white.png" alt="Vanguard Aero Services" width="549" height="120" class="logo-light h-7 w-auto lg:h-8" />
-      <img src="/brand/logo-horizontal-dark.png" alt="" width="549" height="120" class="logo-dark h-7 w-auto lg:h-8" aria-hidden="true" />
+    <a href={h} class="relative block aspect-[549/120] h-7 shrink-0 lg:h-8" aria-label="Vanguard Aero Services">
+      <img src="/brand/logo-horizontal-white.png" alt="Vanguard Aero Services" width="549" height="120" class="logo-light absolute inset-0 h-full w-full" />
+      <img src="/brand/logo-horizontal-dark.png" alt="" width="549" height="120" class="logo-dark absolute inset-0 h-full w-full" aria-hidden="true" />
     </a>
 
     <nav class="hidden h-full items-center gap-7 whitespace-nowrap text-[14px] lg:flex xl:gap-8" aria-label={lang === 'es' ? 'Principal' : 'Main'}>
