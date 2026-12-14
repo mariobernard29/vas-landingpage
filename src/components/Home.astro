@@ -14,6 +14,7 @@ const d = t(lang);
 const pad = (n: number) => String(n).padStart(2, '0');
 const aogService = d.serviceTypes[6];
 const mgmtService = d.serviceTypes[0];
+const vipServices = [d.serviceTypes[7], d.serviceTypes[8]];
 ---
 <Base lang={lang} jsonLd={homeJsonLd(lang)}>
   <Header lang={lang} />
@@ -157,6 +158,41 @@ const mgmtService = d.serviceTypes[0];
           </ul>
           <p class="mt-6 text-[14px] text-steel">{d.partner.note}</p>
         </div>
+      </div>
+    </section>
+
+    <!-- MEET & ASSIST Y TRASLADOS VIP -->
+    <section id="vip" class="bg-paper py-20 lg:py-32">
+      <div class="wrap">
+        <div class="grid gap-6 lg:grid-cols-12 lg:gap-10" data-reveal>
+          <div class="lg:col-span-7">
+            <p class="kicker">{d.vip.eyebrow}</p>
+            <h2 class="h-section mt-4">{d.vip.title}</h2>
+          </div>
+          <p class="lede lg:col-span-4 lg:col-start-9 lg:self-end">{d.vip.text}</p>
+        </div>
+
+        <div class="mt-14 grid gap-6 lg:mt-20 lg:grid-cols-2 lg:gap-8">
+          {d.vip.items.map((it, i) => (
+            <article class="flex flex-col border border-stone bg-white">
+              <div class="zoom aspect-[16/10] bg-ink-2">
+                <Img name={it.img} alt={it.alt} sizes="(min-width:1024px) 50vw, 100vw" class:list={['h-full w-full object-cover', i === 1 ? 'object-[60%_60%]' : 'object-[50%_55%]']} />
+              </div>
+              <div class="flex flex-1 flex-col p-6 sm:p-8 lg:p-10">
+                <p class="flex items-center gap-3 text-[12px] text-steel"><span class="tabular-nums">{it.n}</span><span class="h-px w-6 bg-stone"></span><span class="uppercase tracking-[0.14em]">{it.tag}</span></p>
+                <h3 class="mt-4 text-[24px] leading-[1.25] font-normal tracking-[-0.01em] lg:text-[26px]">{it.title}</h3>
+                <p class="mt-3 text-[16px] leading-[1.55] text-steel">{it.text}</p>
+                <ul class="mt-6 border-t border-stone">
+                  {it.points.map((p) => (
+                    <li class="flex gap-3 border-b border-stone py-3 text-[15px] leading-[1.5]"><span class="mt-[9px] h-px w-3 shrink-0 bg-ink"></span>{p}</li>
+                  ))}
+                </ul>
+                <a href="#contact" data-prefill-service={vipServices[i]} class="more mt-auto self-start pt-8"><span class="ulink">{it.cta}</span><Icon name="arrow" className="arr" /></a>
+              </div>
+            </article>
+          ))}
+        </div>
+        <p class="mt-6 text-[13px] leading-[1.6] text-steel">{d.vip.note}</p>
       </div>
     </section>
 

@@ -19,13 +19,14 @@ Cada foto existe en tres tamaños: `<nombre>-sm.jpg` (960 px), `<nombre>-md.jpg`
 | `ops-handling.jpg` | Un solo socio · Handling | noey tm | unsplash.com/photos/uaiLIzt8fto |
 | `ops-concierge.jpg` | Un solo socio · Concierge | Brandon Day | unsplash.com/photos/BHmtCKkFWjw |
 | `caracas.jpg` | Destinos · Caracas | Bona Lee | unsplash.com/photos/8Pm2WioMBBQ |
-| `margarita.jpg` | Destinos · Margarita (ubicación verificada en Unsplash) | Paul Mac | unsplash.com/photos/ZXjCKNtNQOY |
+| `svc-meet.jpg` | Meet & Assist (sección VIP y Un solo socio) | Briana Tozour | unsplash.com/photos/rUXh5USKfUQ |
+| `svc-vip.jpg` | Traslados VIP | Jonah London | unsplash.com/photos/KDA9cnw8jZw |
 | `management.jpg` | Un solo socio · foto por defecto (camioneta Vanguard) | Propia | — |
 | `og.jpg` | Vista previa al compartir (1200 × 630) | Generada desde `hero.jpg` | — |
 
 Licencia Unsplash: uso comercial gratuito, sin atribución obligatoria (se documenta igualmente).
 
-**Recomendación:** cuando Vanguard tenga una sesión fotográfica propia en CCS/PMV (personal con uniforme, vehículos, plataforma), reemplazar primero `hero.jpg`, `svc-fbo.jpg` y `ops-handling.jpg`: es lo que más credibilidad aporta.
+**Recomendación:** cuando Vanguard tenga una sesión fotográfica propia en CCS (personal con uniforme, vehículos, plataforma), reemplazar primero `hero.jpg`, `svc-fbo.jpg` y `ops-handling.jpg`: es lo que más credibilidad aporta.
 
 Para volver a descargar u optimizar: `node scripts/fetch-photos.mjs [nombre ...]`.
 

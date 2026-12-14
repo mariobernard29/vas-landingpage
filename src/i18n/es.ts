@@ -2,7 +2,7 @@ export const es = {
   meta: {
     title: 'Handling, FBO y AOG 24/7 en Venezuela (CCS · Maiquetía) | Vanguard Aero Services',
     description:
-      'Handling ejecutivo, FBO, gestión de aeronaves, AOG 24/7 y permisos INAC para aviación privada en Caracas (CCS · Maiquetía), Venezuela.',
+      'Handling ejecutivo, FBO, gestión de aeronaves, AOG 24/7, permisos INAC, Meet & Assist y traslados VIP en Caracas (CCS · Maiquetía), Venezuela.',
     ogAlt: 'Jet ejecutivo en plataforma: handling y FBO para aviación privada en Venezuela',
   },
   nav: {
@@ -22,6 +22,7 @@ export const es = {
       { n: '02', label: 'FBO y handling', text: 'Combustible, catering, transporte, hospedaje y atención en plataforma.', href: '#fbo' },
       { n: '03', label: 'AOG 24/7', text: 'Respuesta inmediata cuando la aeronave queda en tierra.', href: '#aog' },
       { n: '04', label: 'Permisos y cumplimiento', text: 'INAC, SAIME, SENIAT y coordinación aeroportuaria.', href: '#permits' },
+      { n: '05', label: 'Meet & Assist y traslados VIP', text: 'Recepción en el aeropuerto, paso ágil por migración y traslado privado.', href: '#vip' },
     ],
     menuContact: 'Centro de operaciones 24/7',
   },
@@ -54,6 +55,8 @@ export const es = {
     'Catering',
     'Transporte y hospedaje',
     'Soporte AOG',
+    'Meet & Assist',
+    'Traslados VIP',
     'Otro',
   ],
   services: {
@@ -94,10 +97,49 @@ export const es = {
       { t: 'Transporte', d: 'Vehículos privados entre la aeronave, el hotel y cualquier destino en tierra.', img: 'ops-transport', alt: 'Pasajeros caminando hacia un vehículo junto a la aeronave' },
       { t: 'Hospedaje', d: 'Reservas confirmadas de antemano para pasajeros y tripulación.', img: 'ops-hotel', alt: 'Habitación de hotel' },
       { t: 'Handling', d: 'Atención en plataforma, equipos de apoyo en tierra y asistencia a la tripulación.', img: 'ops-handling', alt: 'Personal de tierra junto a un jet ejecutivo con la escalera desplegada' },
+      { t: 'Meet & Assist', d: 'Recepción del pasajero en el aeropuerto y acompañamiento por migración y aduana, en vuelo privado o comercial.', img: 'svc-meet', alt: 'Pasajeros caminando por una terminal aeroportuaria iluminada' },
       { t: 'Concierge', d: 'Cualquier requerimiento antes, durante y después del vuelo, resuelto por una sola persona.', img: 'ops-concierge', alt: 'Tripulación caminando hacia un jet ejecutivo' },
       { t: 'Soporte AOG', d: 'Movilización de técnicos y repuestos cuando la aeronave no puede volar.', img: 'aog', alt: 'Jet ejecutivo en plataforma durante la noche' },
     ],
     note: 'Y cualquier otro requerimiento de su escala: si lo necesita, lo coordinamos.',
+  },
+  vip: {
+    eyebrow: 'Pasajeros',
+    title: 'Meet & Assist y traslados VIP',
+    text: 'Su llegada a Caracas empieza en la puerta del avión. Recibimos a sus pasajeros, los acompañamos por migración y aduana, y los llevamos a su destino en un vehículo privado.',
+    items: [
+      {
+        n: '01',
+        tag: 'Meet & Assist',
+        title: 'Recepción y paso ágil por migración',
+        text: 'Un coordinador de Vanguard espera al pasajero a su llegada a Maiquetía, ya sea en vuelo privado o comercial, y lo acompaña durante todo el proceso aeroportuario.',
+        points: [
+          'Recepción personalizada en la puerta de la aeronave o a la salida del avión',
+          'Acompañamiento por migración (SAIME) y aduana (SENIAT) por el canal más ágil disponible',
+          'Asistencia con el equipaje y entrega directa al vehículo',
+          'También a la salida: check-in, migración y acceso a sala VIP cuando esté disponible',
+        ],
+        cta: 'Solicitar Meet & Assist',
+        img: 'svc-meet',
+        alt: 'Pasajeros con equipaje caminando por una terminal aeroportuaria con grandes ventanales',
+      },
+      {
+        n: '02',
+        tag: 'Transporte VIP',
+        title: 'Traslados VIP en Caracas y Venezuela',
+        text: 'Vehículos ejecutivos con chofer entre el aeropuerto, el hotel, reuniones o cualquier destino en Caracas y, cuando sea necesario, a otras ciudades del país.',
+        points: [
+          'Camionetas ejecutivas con chofer profesional',
+          'Traslados aeropuerto ⇄ hotel, oficinas y residencias',
+          'Trayectos a otras ciudades de Venezuela bajo solicitud',
+          'Disposición por horas o por día durante toda su estadía',
+        ],
+        cta: 'Solicitar traslado VIP',
+        img: 'svc-vip',
+        alt: 'Chofer de traje junto a camionetas negras ejecutivas',
+      },
+    ],
+    note: 'Disponible para vuelos privados y comerciales con llegada o salida por el Aeropuerto Internacional Simón Bolívar (CCS · Maiquetía).',
   },
   aog: {
     eyebrow: 'Aircraft on Ground',
@@ -206,6 +248,7 @@ export const es = {
       { q: '¿Con cuánta antelación debo solicitar el servicio?', a: 'Los plazos dependen del tipo de operación y de cada autoridad. Le recomendamos contactarnos en cuanto tenga la fecha prevista: le confirmamos requisitos, documentos y tiempos para su caso.' },
       { q: '¿Qué hago si mi aeronave queda en tierra (AOG)?', a: 'Llame a nuestra línea de operaciones 24/7. Evaluamos la falla con la tripulación, movilizamos técnicos y repuestos, gestionamos los permisos de importación y le mantenemos informado hasta el retorno al servicio.' },
       { q: '¿Qué incluye el servicio de FBO y handling?', a: 'Atención en plataforma, combustible, catering, transporte terrestre, hospedaje para pasajeros y tripulación, concierge y cualquier otro requerimiento de su escala, coordinado por un único interlocutor.' },
+      { q: '¿Ofrecen Meet & Assist para pasajeros de vuelos comerciales?', a: 'Sí. Recibimos a sus pasajeros en Maiquetía tanto en vuelos privados como comerciales, los acompañamos por migración y aduana, y podemos coordinar su traslado VIP a Caracas o a otras ciudades de Venezuela.' },
       { q: '¿Atienden en inglés?', a: 'Sí. Nuestro centro de operaciones atiende 24/7 en español e inglés a propietarios, operadores y tripulaciones de cualquier país.' },
       { q: '¿Cómo solicito un servicio?', a: 'Complete el formulario de contacto y envíelo por WhatsApp o por email, o llámenos directamente. Un coordinador le responderá con disponibilidad y próximos pasos.' },
     ],
@@ -213,7 +256,7 @@ export const es = {
   footer: {
     tagline: 'Gestión de aeronaves, FBO, soporte AOG y permisos para la aviación privada en Venezuela.',
     cols: { services: 'Servicios', operations: 'Operaciones', company: 'Compañía' },
-    services: ['Gestión de aeronaves', 'FBO', 'AOG 24/7', 'Permisos'],
+    services: ['Gestión de aeronaves', 'FBO', 'AOG 24/7', 'Permisos', 'Meet & Assist y traslados VIP'],
     operations: ['Caracas / CCS', 'Contacto 24/7'],
     rights: 'Todos los derechos reservados.',
     top: 'Volver arriba',

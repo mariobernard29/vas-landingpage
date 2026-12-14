@@ -22,7 +22,8 @@ const photos = {
   'ops-handling': ['photo-1742318522618-611a2299a9a4', 2800, 'noey tm', 'uaiLIzt8fto'],
   'ops-concierge': ['photo-1684426133903-620526a5cd21', 2800, 'Brandon Day', 'BHmtCKkFWjw'],
   caracas: ['photo-1714594922696-3a27d82a2919', 3000, 'Bona Lee', '8Pm2WioMBBQ'],
-  margarita: ['photo-1748570569115-a3c90084718f', 3000, 'Paul Mac', 'ZXjCKNtNQOY'],
+  'svc-meet': ['photo-1532968899863-5b52ef155913', 2800, 'Briana Tozour', 'rUXh5USKfUQ'],
+  'svc-vip': ['photo-1769787301187-0fab290ba2f2', 2800, 'Jonah London', 'KDA9cnw8jZw'],
 };
 
 const manifestPath = 'src/photos.json';

@@ -4,7 +4,7 @@ export const en: Dict = {
   meta: {
     title: 'Venezuela Ground Handling, FBO & 24/7 AOG (CCS · Maiquetía) | Vanguard Aero Services',
     description:
-      'Ground handling, FBO, aircraft management, 24/7 AOG and landing permits for private jets in Caracas (CCS · Maiquetía), Venezuela.',
+      'Ground handling, FBO, aircraft management, 24/7 AOG, landing permits, Meet & Assist and VIP transfers for private jets in Caracas (CCS · Maiquetía), Venezuela.',
     ogAlt: 'Business jet on the ramp: ground handling and FBO for private aviation in Venezuela',
   },
   nav: {
@@ -24,6 +24,7 @@ export const en: Dict = {
       { n: '02', label: 'FBO & handling', text: 'Fuel, catering, transport, accommodation and ramp handling.', href: '#fbo' },
       { n: '03', label: 'AOG 24/7', text: 'Immediate response when your aircraft is grounded.', href: '#aog' },
       { n: '04', label: 'Permits & compliance', text: 'INAC, SAIME, SENIAT and airport coordination.', href: '#permits' },
+      { n: '05', label: 'Meet & Assist and VIP transfers', text: 'Airport welcome, fast-track immigration and private ground transfer.', href: '#vip' },
     ],
     menuContact: '24/7 operations center',
   },
@@ -56,6 +57,8 @@ export const en: Dict = {
     'Catering',
     'Transport & accommodation',
     'AOG support',
+    'Meet & Assist',
+    'VIP transfers',
     'Other',
   ],
   services: {
@@ -96,10 +99,49 @@ export const en: Dict = {
       { t: 'Transport', d: 'Private vehicles between the aircraft, the hotel and any ground destination.', img: 'ops-transport', alt: 'Passengers walking to a car next to the aircraft' },
       { t: 'Accommodation', d: 'Reservations confirmed in advance for passengers and crew.', img: 'ops-hotel', alt: 'Hotel room' },
       { t: 'Handling', d: 'Ramp handling, ground support equipment and crew assistance.', img: 'ops-handling', alt: 'Ground staff next to a business jet with airstair deployed' },
+      { t: 'Meet & Assist', d: 'Passengers met at the airport and escorted through immigration and customs, on private or commercial flights.', img: 'svc-meet', alt: 'Passengers walking through a sunlit airport terminal' },
       { t: 'Concierge', d: 'Any request before, during and after the flight, handled by one person.', img: 'ops-concierge', alt: 'Crew walking toward a business jet' },
       { t: 'AOG support', d: 'Technicians and parts mobilized when the aircraft cannot fly.', img: 'aog', alt: 'Business jet on the ramp at night' },
     ],
     note: 'And anything else your stop requires: if you need it, we arrange it.',
+  },
+  vip: {
+    eyebrow: 'Passengers',
+    title: 'Meet & Assist and VIP transfers',
+    text: 'Your arrival in Caracas starts at the aircraft door. We meet your passengers, escort them through immigration and customs, and drive them to their destination in a private vehicle.',
+    items: [
+      {
+        n: '01',
+        tag: 'Meet & Assist',
+        title: 'Airport welcome and fast-track immigration',
+        text: 'A Vanguard coordinator meets the passenger on arrival at Maiquetía, on a private or a commercial flight, and stays with them through the whole airport process.',
+        points: [
+          'Personal welcome at the aircraft door or as passengers deplane',
+          'Escort through immigration (SAIME) and customs (SENIAT) via the fastest channel available',
+          'Help with luggage and hand-off straight to the vehicle',
+          'On departure too: check-in, immigration and VIP lounge access where available',
+        ],
+        cta: 'Request Meet & Assist',
+        img: 'svc-meet',
+        alt: 'Passengers with luggage walking through an airport terminal with large windows',
+      },
+      {
+        n: '02',
+        tag: 'VIP ground transport',
+        title: 'VIP transfers in Caracas and across Venezuela',
+        text: 'Chauffeured executive vehicles between the airport, your hotel, meetings or any destination in Caracas and, when needed, to other cities in the country.',
+        points: [
+          'Executive SUVs with professional drivers',
+          'Airport ⇄ hotel, office and residence transfers',
+          'Trips to other Venezuelan cities on request',
+          'Vehicle at your disposal by the hour or by the day',
+        ],
+        cta: 'Request a VIP transfer',
+        img: 'svc-vip',
+        alt: 'Chauffeur in a suit next to black executive SUVs',
+      },
+    ],
+    note: 'Available for private and commercial flights arriving at or departing from Simón Bolívar International Airport (CCS · Maiquetía).',
   },
   aog: {
     eyebrow: 'Aircraft on Ground',
@@ -208,6 +250,7 @@ export const en: Dict = {
       { q: 'How far in advance should I request service?', a: 'Lead times depend on the type of operation and on each authority. Contact us as soon as you have a planned date and we will confirm the requirements, documents and timing for your case.' },
       { q: 'What should I do if my aircraft is grounded (AOG)?', a: 'Call our 24/7 operations line. We assess the fault with the crew, mobilize technicians and parts, handle import permits and keep you informed until the aircraft returns to service.' },
       { q: 'What does your FBO and ground handling service include?', a: 'Ramp handling, fuel, catering, ground transportation, hotel accommodation for passengers and crew, concierge and any other request for your stop, coordinated by a single point of contact.' },
+      { q: 'Do you offer Meet & Assist for passengers on commercial flights?', a: 'Yes. We meet your passengers at Maiquetía on private and commercial flights, escort them through immigration and customs, and can arrange a VIP transfer to Caracas or other cities in Venezuela.' },
       { q: 'Do you provide service in English?', a: 'Yes. Our operations center works 24/7 in English and Spanish with owners, operators and crews from any country.' },
       { q: 'How do I request a service?', a: 'Fill in the contact form and send it via WhatsApp or email, or call us directly. A coordinator will reply with availability and next steps.' },
     ],
@@ -215,7 +258,7 @@ export const en: Dict = {
   footer: {
     tagline: 'Aircraft management, FBO, AOG support and permits for private aviation in Venezuela.',
     cols: { services: 'Services', operations: 'Operations', company: 'Company' },
-    services: ['Aircraft management', 'FBO', 'AOG 24/7', 'Permits'],
+    services: ['Aircraft management', 'FBO', 'AOG 24/7', 'Permits', 'Meet & Assist and VIP transfers'],
     operations: ['Caracas / CCS', '24/7 Contact'],
     rights: 'All rights reserved.',
     top: 'Back to top',
