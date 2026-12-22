@@ -1,11 +1,12 @@
 // Sitemap con alternativas hreflang (es/en) para cada página.
 import type { APIRoute } from 'astro';
-import { homePath } from '../i18n';
+import { homePath, quotePath } from '../i18n';
 import { legalSlugs, type LegalKey } from '../i18n/legal';
 import { SITE } from '../config';
 
 const pairs: { es: string; en: string; priority: string }[] = [
   { es: homePath('es'), en: homePath('en'), priority: '1.0' },
+  { es: quotePath('es'), en: quotePath('en'), priority: '0.9' },
   ...(['privacy', 'terms', 'cookies'] as LegalKey[]).map((k) => ({ es: legalSlugs.es[k], en: legalSlugs.en[k], priority: '0.3' })),
 ];
 

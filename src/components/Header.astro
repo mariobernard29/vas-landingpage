@@ -1,7 +1,7 @@
 ---
 import Icon from './Icon';
 import LangSwitch from './LangSwitch.astro';
-import { t, homePath, otherLang, type Lang } from '../i18n';
+import { t, homePath, quotePath, otherLang, type Lang } from '../i18n';
 import { SITE } from '../config';
 const { lang, otherPath, solid = false } = Astro.props as { lang: Lang; otherPath?: string; solid?: boolean };
 const d = t(lang);
@@ -35,7 +35,7 @@ const links = [
 
     <div class="ml-auto flex items-center gap-5">
       <div class="hidden sm:block"><LangSwitch lang={lang} otherPath={otherHref} /></div>
-      <a href={h + '#contact'} class="btn hcta hidden !h-10 !px-5 !text-[13px] md:inline-flex lg:hidden xl:inline-flex">{d.nav.cta}</a>
+      <a href={quotePath(lang)} class="btn hcta hidden !h-10 !px-5 !text-[13px] md:inline-flex lg:hidden xl:inline-flex">{d.quote.cta}</a>
       <button id="menu-btn" type="button" class="-mr-2 p-2 lg:hidden" aria-label={d.nav.menu} data-open-label={d.nav.menu} data-close-label={d.nav.close} aria-expanded="false" aria-controls="mobile-menu">
         <span class="i-open"><Icon name="menu" size={24} /></span>
         <span class="i-close hidden"><Icon name="close" size={24} /></span>
@@ -80,7 +80,7 @@ const links = [
       <a href={h + '#contact'} class="flex items-baseline gap-4 border-b border-stone py-4 text-[18px]"><span class="w-6"></span>{d.nav.contact}</a>
 
       <div class="mt-auto pt-10">
-        <a href={h + '#contact'} class="btn btn-dark w-full">{d.nav.cta}<Icon name="arrow" className="arr" /></a>
+        <a href={quotePath(lang)} class="btn btn-dark w-full">{d.quote.cta}<Icon name="arrow" className="arr" /></a>
         <div class="mt-6 flex items-center justify-between text-[14px]">
           <div>
             <p class="kicker">{d.nav.menuContact}</p>

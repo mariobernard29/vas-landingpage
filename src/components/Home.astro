@@ -5,16 +5,14 @@ import Footer from './Footer.astro';
 import Img from './Img.astro';
 import Icon from './Icon';
 import GlobeNetwork from './GlobeNetwork';
-import { t, type Lang } from '../i18n';
+import { t, quotePath, type Lang } from '../i18n';
 import { SITE } from '../config';
 import { homeJsonLd } from '../seo';
 
 const { lang } = Astro.props as { lang: Lang };
 const d = t(lang);
 const pad = (n: number) => String(n).padStart(2, '0');
-const aogService = d.serviceTypes[6];
-const mgmtService = d.serviceTypes[0];
-const vipServices = [d.serviceTypes[7], d.serviceTypes[8]];
+const quote = quotePath(lang);
 ---
 <Base lang={lang} jsonLd={homeJsonLd(lang)}>
   <Header lang={lang} />
@@ -37,7 +35,7 @@ const vipServices = [d.serviceTypes[7], d.serviceTypes[8]];
           <div class="lg:col-span-4 lg:col-start-9 lg:pb-2">
             <p class="max-w-md text-[17px] leading-[1.55] text-white/85">{d.hero.text}</p>
             <div class="mt-7 flex flex-wrap gap-3">
-              <a href="#contact" class="btn btn-light">{d.hero.cta1}<Icon name="arrow" className="arr" /></a>
+              <a href={quote} class="btn btn-light">{d.quote.cta}<Icon name="arrow" className="arr" /></a>
               <a href="#aog" class="btn btn-line">{d.hero.cta2}</a>
             </div>
           </div>
@@ -48,28 +46,16 @@ const vipServices = [d.serviceTypes[7], d.serviceTypes[8]];
       </div>
     </section>
 
-    <!-- SOLICITUD RÁPIDA -->
-    <section aria-labelledby="quick-title" class="relative z-10 xl:-mt-[104px]">
+    <!-- COTIZAR -->
+    <section aria-labelledby="quote-title" class="relative z-10 xl:-mt-[104px]">
       <div class="wrap">
-        <form id="quick" class="grid gap-4 border-b border-stone bg-paper py-8 sm:grid-cols-2 lg:grid-cols-4 lg:items-end lg:gap-5 xl:grid-cols-[1.05fr_1fr_1fr_0.9fr_auto] xl:border-b-0 xl:px-8 xl:pt-7 xl:pb-8">
-          <div class="sm:col-span-2 lg:col-span-4 xl:col-span-1 xl:self-center xl:pr-2">
-            <p id="quick-title" class="text-[17px] font-medium">{d.request.title}</p>
-            <p class="mt-1 flex items-center gap-2 text-[13px] text-steel"><span class="h-1.5 w-1.5 rounded-full bg-ok"></span>{d.request.note}</p>
-          </div>
+        <div class="flex flex-col gap-6 border-b border-stone bg-paper py-8 md:flex-row md:items-center md:justify-between md:gap-10 xl:border-b-0 xl:px-10 xl:py-9">
           <div>
-            <label class="f-label" for="q-airport">{d.request.airport}</label>
-            <select class="field" id="q-airport" name="airport">{d.airports.map((a) => <option value={a.v}>{a.l}</option>)}</select>
+            <h2 id="quote-title" class="text-[21px] leading-snug font-medium tracking-[-0.01em]">{d.quote.bandTitle}</h2>
+            <p class="mt-1 text-[15px] text-steel">{d.quote.bandText}</p>
           </div>
-          <div>
-            <label class="f-label" for="q-service">{d.request.service}</label>
-            <select class="field" id="q-service" name="service">{d.serviceTypes.map((s) => <option>{s}</option>)}</select>
-          </div>
-          <div>
-            <label class="f-label" for="q-date">{d.request.date}</label>
-            <input class="field" id="q-date" name="date" type="date" />
-          </div>
-          <button type="submit" class="btn btn-dark sm:col-span-2 lg:col-span-1">{d.request.submit}<Icon name="arrow" className="arr" /></button>
-        </form>
+          <a href={quote} class="btn btn-dark shrink-0 !h-14 !px-8 !text-[15px]">{d.quote.cta}<Icon name="arrow" className="arr" /></a>
+        </div>
       </div>
     </section>
 
@@ -100,7 +86,7 @@ const vipServices = [d.serviceTypes[7], d.serviceTypes[8]];
                 </li>
               ))}
             </ul>
-            <a href="#contact" data-prefill-service={mgmtService} class="more mt-8 self-start"><span class="ulink">{d.services.main.link}</span><Icon name="arrow" className="arr" /></a>
+            <a href={`${quote}?servicio=0`} class="more mt-8 self-start"><span class="ulink">{d.services.main.link}</span><Icon name="arrow" className="arr" /></a>
           </div>
         </article>
 
@@ -187,7 +173,7 @@ const vipServices = [d.serviceTypes[7], d.serviceTypes[8]];
                     <li class="flex gap-3 border-b border-stone py-3 text-[15px] leading-[1.5]"><span class="mt-[9px] h-px w-3 shrink-0 bg-ink"></span>{p}</li>
                   ))}
                 </ul>
-                <a href="#contact" data-prefill-service={vipServices[i]} class="more mt-auto self-start pt-8"><span class="ulink">{it.cta}</span><Icon name="arrow" className="arr" /></a>
+                <a href={`${quote}?servicio=${7 + i}`} class="more mt-auto self-start pt-8"><span class="ulink">{it.cta}</span><Icon name="arrow" className="arr" /></a>
               </div>
             </article>
           ))}
@@ -209,7 +195,7 @@ const vipServices = [d.serviceTypes[7], d.serviceTypes[8]];
             <h2 class="mt-3 text-[38px] leading-[1.05] font-normal tracking-[-0.026em] text-balance lg:text-[56px]">{d.aog.title}</h2>
             <p class="mt-6 max-w-[540px] text-[16px] leading-[1.6] text-white/80 lg:text-[17px]">{d.aog.text}</p>
             <div class="mt-9 flex flex-wrap gap-3">
-              <a href="#contact" data-prefill-service={aogService} class="btn btn-light">{d.aog.cta}<Icon name="arrow" className="arr" /></a>
+              <a href={`${quote}?servicio=6`} class="btn btn-light">{d.aog.cta}<Icon name="arrow" className="arr" /></a>
               <a href={SITE.phoneHref} class="btn btn-line"><span class="text-white/70 max-[359px]:hidden">{d.aog.phoneLabel}</span>{SITE.phone}</a>
             </div>
           </div>
@@ -390,39 +376,20 @@ const vipServices = [d.serviceTypes[7], d.serviceTypes[8]];
           </dl>
         </div>
 
-        <div class="lg:col-span-7 lg:col-start-6">
-          <form id="contact-form" class="border border-stone bg-white p-5 sm:p-8 lg:p-10" data-to={SITE.email} data-wa={SITE.whatsapp} data-subject={d.contact.form.subject} data-greeting={d.contact.form.greeting}>
-            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-stone pb-6">
-              <p class="text-[18px] font-medium">{d.contact.form.legend}</p>
-              <p class="flex items-center gap-2 text-[13px] text-steel"><span class="h-1.5 w-1.5 rounded-full bg-ok"></span>{d.contact.response}</p>
-            </div>
-
-            <div class="mt-8 grid gap-x-6 gap-y-6 sm:grid-cols-2">
-              <div><label class="f-label" for="f-name">{d.contact.form.name}<span class="req">{d.contact.form.required}</span></label><input class="field" id="f-name" name="name" required autocomplete="name" /></div>
-              <div><label class="f-label" for="f-company">{d.contact.form.company}</label><input class="field" id="f-company" name="company" autocomplete="organization" /></div>
-              <div><label class="f-label" for="f-email">{d.contact.form.email}<span class="req">{d.contact.form.required}</span></label><input class="field" id="f-email" name="email" type="email" required autocomplete="email" /></div>
-              <div><label class="f-label" for="f-phone">{d.contact.form.phone}</label><input class="field" id="f-phone" name="phone" type="tel" autocomplete="tel" /></div>
-              <div><label class="f-label" for="f-aircraft">{d.contact.form.aircraft}</label><input class="field" id="f-aircraft" name="aircraft" placeholder={d.contact.form.aircraftPh} /></div>
-              <div><label class="f-label" for="f-airport">{d.contact.form.airport}</label>
-                <select class="field" id="f-airport" name="airport">{d.airports.map((a) => <option value={a.v}>{a.l}</option>)}</select></div>
-              <div><label class="f-label" for="f-date">{d.contact.form.date}</label><input class="field" id="f-date" name="date" type="date" /></div>
-              <div><label class="f-label" for="f-service">{d.contact.form.service}</label>
-                <select class="field" id="f-service" name="service">{d.serviceTypes.map((s) => <option>{s}</option>)}</select></div>
-              <div class="sm:col-span-2"><label class="f-label" for="f-message">{d.contact.form.message}</label><textarea class="field min-h-36" id="f-message" name="message" rows="5" placeholder={d.contact.form.messagePh}></textarea></div>
-            </div>
-
-            <div class="mt-8 flex flex-col-reverse gap-5 border-t border-stone pt-6 xl:flex-row xl:items-center xl:justify-between">
-              <p class="max-w-xs text-[13px] leading-[1.5] text-steel">{d.contact.form.hint}</p>
-              <div class="flex flex-col gap-3 sm:flex-row">
-                <button type="submit" name="via" value="whatsapp" class="btn btn-wa">
-                  <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.56.94.95-3.48-.23-.36a9.43 9.43 0 0 1-1.44-5.02c0-5.2 4.24-9.44 9.45-9.44 2.52 0 4.89.99 6.67 2.77a9.38 9.38 0 0 1 2.76 6.68c0 5.21-4.24 9.44-9.45 9.44m8.04-17.48A11.3 11.3 0 0 0 12.05.69C5.78.69.68 5.79.68 12.06c0 2 .52 3.96 1.52 5.68L.58 23.31l5.7-1.5a11.33 11.33 0 0 0 5.77 1.47h.01c6.26 0 11.36-5.1 11.37-11.37a11.3 11.3 0 0 0-3.34-8.04"/></svg>
-                  {d.contact.form.sendWhatsapp}
-                </button>
-                <button type="submit" name="via" value="email" class="btn btn-line-dark"><Icon name="mail" size={17} />{d.contact.form.sendEmail}</button>
-              </div>
-            </div>
-          </form>
-        </div>
+        <a href={quote} class="on-dark group relative flex min-h-[420px] flex-col justify-end overflow-hidden bg-night p-7 text-white sm:p-10 lg:col-span-7 lg:col-start-6 lg:min-h-0">
+          <svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 h-full w-full" aria-hidden="true">
+            <g fill="none" stroke="#9fb3cf" stroke-opacity=".22">
+              <circle cx="400" cy="330" r="290" /><ellipse cx="400" cy="330" rx="180" ry="290" /><ellipse cx="400" cy="330" rx="70" ry="290" />
+              <ellipse cx="400" cy="330" rx="290" ry="90" /><path d="M151 180h498M205 115h390" />
+            </g>
+            <path d="M190 250C270 90 420 60 530 170" fill="none" stroke="#fff" stroke-width="1.5" />
+            <circle cx="190" cy="250" r="4.5" fill="#fff" /><circle cx="530" cy="170" r="4.5" fill="#fff" />
+          </svg>
+          <div class="absolute inset-0 bg-gradient-to-t from-night via-night/60 to-transparent"></div>
+          <p class="relative max-w-[16ch] text-[30px] leading-[1.1] tracking-[-0.022em] md:text-[38px]">{d.quote.bandTitle}</p>
+          <p class="relative mt-4 max-w-md text-[16px] leading-[1.55] text-white/80">{d.quote.bandText}</p>
+          <span class="btn btn-light relative mt-8 self-start">{d.quote.cta}<Icon name="arrow" className="arr" /></span>
+        </a>
       </div>
     </section>
   </main>
@@ -431,58 +398,6 @@ const vipServices = [d.serviceTypes[7], d.serviceTypes[8]];
 
   <script>
     const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s);
-    const form = $<HTMLFormElement>('#contact-form');
-
-    // Fechas: no permitir días pasados
-    const today = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-    document.querySelectorAll<HTMLInputElement>('input[type=date]').forEach((i) => (i.min = today));
-
-    // Solicitud rápida -> rellena el formulario principal
-    const goToForm = () => {
-      $('#contact')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-      setTimeout(() => $<HTMLInputElement>('#f-name')?.focus({ preventScroll: true }), 600);
-    };
-    $<HTMLFormElement>('#quick')?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const q = new FormData(e.target as HTMLFormElement);
-      for (const k of ['airport', 'service', 'date']) {
-        const el = form?.querySelector<HTMLInputElement | HTMLSelectElement>(`[name=${k}]`);
-        if (el && q.get(k)) el.value = String(q.get(k));
-      }
-      goToForm();
-    });
-    // Enlaces que preseleccionan un servicio
-    document.querySelectorAll<HTMLElement>('[data-prefill-service]').forEach((a) => a.addEventListener('click', () => {
-      const sel = $<HTMLSelectElement>('#f-service');
-      if (sel) sel.value = a.dataset.prefillService!;
-    }));
-
-    // Formulario -> WhatsApp o email, con el mensaje ya redactado
-    form?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const via = ((e as SubmitEvent).submitter as HTMLButtonElement | null)?.value === 'email' ? 'email' : 'whatsapp';
-      const wa = via === 'whatsapp';
-      const f = new FormData(form);
-      const lines = ['name', 'company', 'email', 'phone', 'aircraft', 'airport', 'date', 'service'].flatMap((k) => {
-        const el = form.querySelector<HTMLInputElement | HTMLSelectElement>(`[name=${k}]`)!;
-        const label = form.querySelector(`label[for=${el.id}]`)?.firstChild?.textContent?.trim();
-        const v = (el instanceof HTMLSelectElement ? el.selectedOptions[0]?.text : String(f.get(k) ?? '')).trim();
-        return v ? [wa ? `*${label}:* ${v}` : `${label}: ${v}`] : [];
-      });
-      const msg = String(f.get('message') ?? '').trim();
-      const subject = form.dataset.subject ?? '';
-      const body = [form.dataset.greeting, '', ...lines, ...(msg ? ['', msg] : [])].join('\n');
-      if (wa) {
-        const url = `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(`*${subject}*\n\n${body}`)}`;
-        // window.open con 'noopener' siempre devuelve null, así que se corta el opener a mano
-        const w = window.open(url, '_blank');
-        if (w) w.opener = null;
-        else location.href = url;
-      } else {
-        location.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      }
-    });
-
     // Portada: el video solo se mueve si el usuario no pidió reducir animaciones, y se pausa fuera de pantalla
     const heroVideo = $<HTMLVideoElement>('#hero-video');
     if (heroVideo && matchMedia('(prefers-reduced-motion: reduce)').matches) {

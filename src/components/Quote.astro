@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import QuoteFlow from './QuoteFlow';
+import { t, quotePath, otherLang, type Lang } from '../i18n';
+
+const { lang } = Astro.props as { lang: Lang };
+const q = t(lang).quote;
+const other = quotePath(otherLang(lang));
+---
+<Base lang={lang} title={q.metaTitle} description={q.metaText} path={quotePath(lang)} otherPath={other}>
+  <Header lang={lang} otherPath={other} solid />
+  <main id="main" class="bg-night pt-16 lg:pt-[72px]">
+    <QuoteFlow client:load lang={lang} />
+  </main>
+  <Footer lang={lang} otherPath={other} />
+</Base>

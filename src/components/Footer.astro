@@ -1,7 +1,7 @@
 ---
 import Icon from './Icon';
 import LangSwitch from './LangSwitch.astro';
-import { t, homePath, otherLang, type Lang } from '../i18n';
+import { t, homePath, quotePath, otherLang, type Lang } from '../i18n';
 import { legalSlugs, legalLabels } from '../i18n/legal';
 import { SITE } from '../config';
 
@@ -12,7 +12,7 @@ const other = otherLang(lang);
 const f = d.footer;
 const cols = [
   [f.cols.services, [[h + '#management', f.services[0]], [h + '#fbo', f.services[1]], [h + '#aog', f.services[2]], [h + '#permits', f.services[3]], [h + '#vip', f.services[4]]]],
-  [f.cols.operations, [[h + '#destinations', f.operations[0]], [h + '#contact', f.operations[1]]]],
+  [f.cols.operations, [[h + '#destinations', f.operations[0]], [h + '#contact', f.operations[1]], [quotePath(lang), d.quote.cta]]],
   [f.cols.company, [
     [h + '#about', d.nav.about], [h + '#faq', d.faq.eyebrow], [h + '#contact', d.nav.contact],
     [legalSlugs[lang].privacy, legalLabels[lang].privacy], [legalSlugs[lang].terms, legalLabels[lang].terms], [legalSlugs[lang].cookies, legalLabels[lang].cookies],
